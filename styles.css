@@ -1,0 +1,270 @@
+:root{
+    --background: #706f6f;
+    --boxColor: #141414;
+    --accent1: #ef27a6;
+    --textColor: white;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body{
+    color: var(--textColor);
+    font-family: Arial, sans-serif;
+    background-image: url(./images/images\ \(6\).jpg);
+    background-color: var(--accent1);
+}
+
+header{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+}
+
+.headerLeft {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+header img{
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+}
+
+header h1 {
+    font-size: 1.2rem;
+}
+
+nav{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: var(--boxColor);
+    padding: 8px 16px;
+    border-radius: 6px;
+}
+
+nav a {
+    color: var(--textColor);
+    text-decoration: none;
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+#home{
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 30px;
+    padding: 40px 20px;
+    min-height: 80vh;
+}
+
+.infoSet{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    flex-shrink: 0;
+    width: 200px;
+}
+
+.hexagonWrapper {
+    width: 160px;
+    height: 180px;
+    position: relative;
+    animation: hexPulse 2s ease-in-out infinite;
+}
+
+@keyframes hexPulse {
+    0%, 100% { filter: drop-shadow(0px 0px 6px var(--accent1)); }
+    50% { filter: drop-shadow(0px 0px 20px var(--accent1)); }
+}
+
+.hexagon {
+    width: 160px;
+    height: 180px;
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+
+.hexagonInner {
+    width: 100%;
+    height: 100%;
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.selfPortrait{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0.15;
+}
+
+.label {
+    color: #666;
+    font-size: 0.8rem;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.buttonDiv{
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+}
+
+#home button{
+    display: inline-block;
+    width: fit-content;
+    border-radius: 5px;
+    background-color: var(--accent1);
+    color: var(--textColor);
+    border: none;
+    padding: 8px 16px;
+    cursor: pointer;
+}
+
+#home p {
+    margin-left: auto;
+}
+
+.aboutMe{
+    flex: 1;
+    background-color: var(--boxColor);
+    border-radius: 6px;
+    padding: 24px;
+    min-height: 220px;
+}
+
+.aboutMe p {
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+#skills{
+    background-color: var(--boxColor);
+    border-radius: 6px;
+    padding: 30px 20px 40px;
+    margin: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.skillsTitle {
+    border: 2px solid #555;
+    border-radius: 6px;
+    padding: 10px 60px;
+    font-size: 1.1rem;
+    text-align: center;
+}
+
+.skillsList {
+    position: relative;
+    width: 562px;
+    height: 340px;
+}
+.Hex {
+    width: 170px;
+    height: 190px;
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    background-color: var(--background);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+}
+
+.skillHex span {
+    font-size: 0.85rem;
+    text-align: center;
+    padding: 0 20px;
+    color: var(--textColor);
+}
+
+#projects {
+    padding: 40px 20px;
+}
+
+#projects h1 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+}
+
+.projectList {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.projectItem {
+    background-color: var(--boxColor);
+    border-radius: 6px;
+    padding: 40px 30px;
+    flex: 1;
+    min-width: 180px;
+    text-align: center;
+}
+
+#resume {
+    padding: 40px 20px;
+}
+
+#resume h1 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+}
+
+.resumeContent {
+    background-color: var(--boxColor);
+    border-radius: 6px;
+    padding: 30px;
+}
+
+#contact {
+    padding: 40px 20px;
+}
+
+#contact h1 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+}
+
+.contactInfo {
+    background-color: var(--boxColor);
+    border-radius: 6px;
+    padding: 30px;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: var(--boxColor);
+    font-size: 0.85rem;
+    color: #aaa;
+    margin-top: 40px;
+}
