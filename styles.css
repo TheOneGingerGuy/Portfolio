@@ -1,3 +1,20 @@
+@keyframes myanim {
+  from {
+    opacity: 0;
+    transform: scale(.7, .7)
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animateme {
+  animation: myanim 5s;
+}
+.noanimfornow {
+  opacity: 0;
+}
+
 :root{
     --background: #706f6f;
     --boxColor: #141414;
@@ -9,6 +26,11 @@
     box-sizing: border-box;
     margin: 0;
     padding: 0;
+}
+
+
+html {
+  scroll-behavior: smooth;
 }
 
 body{
@@ -138,16 +160,28 @@ nav a:hover {
     display: inline-block;
     width: fit-content;
     border-radius: 5px;
-    background-color: var(--accent1);
+    background: linear-gradient(to right, var(--accent1), cornflowerblue);
     color: var(--textColor);
     border: none;
     padding: 8px 16px;
     cursor: pointer;
+    transition: transform 0.5s ease;
 }
-
+#home button:hover{
+    transform: scale(1.1);
+}
 #home p {
     margin-left: auto;
 }
+/* #follower{
+    width: 20px;
+  height: 20px;
+  background: red;
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+} */
 
 .aboutMe{
     flex: 1;
@@ -171,8 +205,8 @@ nav a:hover {
     flex-direction: column;
     align-items: center;
     gap: 30px;
+    animation: myanim 1s ease;
 }
-
 .skillsTitle {
     border: 2px solid #555;
     border-radius: 6px;
@@ -196,7 +230,22 @@ nav a:hover {
     justify-content: center;
     position: absolute;
 }
-
+.htmlWrapper:hover{
+    filter: drop-shadow(0px 0px 20px var(--accent1));
+    clip-path: inset(-15px 0 0 0);
+}
+.cssWrapper:hover{
+    filter: drop-shadow(0px 0px 10px var(--accent1));
+}
+.jsWrapper:hover{
+    filter: drop-shadow(0px 0px 10px var(--accent1));
+}
+.pythonWrapper:hover{
+    filter: drop-shadow(0px 0px 10px var(--accent1));
+}
+.reactWrapper:hover{
+    filter: drop-shadow(0px 0px 10px var(--accent1));
+}
 .skillHex span {
     font-size: 0.85rem;
     text-align: center;
@@ -258,6 +307,11 @@ nav a:hover {
     padding: 30px;
     font-size: 0.95rem;
     line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    justify-content: center;
+    align-items: center;
 }
 
 footer {
@@ -272,4 +326,31 @@ footer {
     width: 100%;
     height: auto;
     border-radius: 6px;
+    transition: transform 0.5s ease;
+}
+.projectItem img:hover {
+    transform: scale(1.05);
+    transition: transform 0.5s ease;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+/* #follower{
+    width: 20px;
+    height: 20px;
+    background-color: var(--accent1);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: 100;
+} */
+.projectItem p {
+    margin-top: 10px;
+}
+
+.projectItem a {
+    color: var(--accent1);
+    text-decoration: none;
+}
+.projectItem a:hover {
+    text-decoration: underline;
 }

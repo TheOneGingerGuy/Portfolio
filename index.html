@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <div id="follower"></div>
 <!-- Header -->
     <header>
         <div class="headerLeft">
@@ -46,20 +47,30 @@
         <section id="skills">
             <div class="skillsTitle">My Skills</div>
             <div class="skillsList">
-                <div class="Hex" style="top: 0; left: 21px;">
-                    <span>Test</span>
+                <div class="htmlWrapper">
+                    <div class="Hex" style="top: 0; left: 21px;" id="htmlHex">
+                        <span>HTML</span>
+                    </div>
+                </div>    
+                <div class="cssWrapper">
+                    <div class="Hex" style="top: 0; left: 198px;" id="cssHex">
+                        <span>CSS</span>
+                    </div>
                 </div>
-                <div class="Hex" style="top: 0; left: 198px;">
-                    <span>Test</span>
+                <div class="jsWrapper">
+                    <div class="Hex" style="top: 0; left: 375px;" id="jsHex">
+                        <span>JavaScript</span>
+                    </div>
                 </div>
-                <div class="Hex" style="top: 0; left: 375px;">
-                    <span>Test</span>
+                <div class="pythonWrapper">
+                    <div class="Hex" style="top: 140px; left: 110px; margin-top: 10px;" id="pythonHex">
+                        <span>Python</span>
+                    </div>
                 </div>
-                <div class="Hex" style="top: 140px; left: 110px; margin-top: 10px;">
-                    <span>Test</span>
-                </div>
-                <div class="Hex" style="top: 140px; left: 287px; margin-top: 10px;">
-                    <span>Test</span>
+                <div class="reactWrapper">
+                    <div class="Hex" style="top: 140px; left: 287px; margin-top: 10px;" id="reactHex">
+                        <span>React</span>
+                    </div>
                 </div>
             </div>
         </section>
@@ -68,11 +79,20 @@
             <h1>My Projects</h1>
             <div class="projectList">
                 <div class="projectItem">
-                    <h1>My Custom HomePage</h1>
+                    <h1>Custom HomePage</h1>
                     <img src="./images/Screenshot 2026-04-13 164444.png" alt="My Custom HomePage" id="customHomepageLink">
+                    <p><a href="https://github.com/theonegingerguy/custom-homepage" target="_blank">Github Link</a></p>
                 </div>
-                <div class="projectItem">Project 2</div>
-                <div class="projectItem">Project 3</div>
+                <div class="projectItem">
+                    <h1>Clockwork</h1>
+                    <img src="./images/Screenshot 2026-04-13 170759.png" alt="ClockWork - Time Management for Students" id ="clockWorkLink">
+                    <p><a href="https://github.com/TheOneGingerGuy/web-design" target="_blank">Github Link</a></p>
+                </div>
+                <div class="projectItem">
+                    <h1>Mini-Game</h1>
+                    <img src="./images/Screenshot 2026-04-13 171042png.png" alt="Mini-Game" id="miniGameLink">
+                    <p><a href="https://github.com/TheOneGingerGuy/Mini-Game-Project" target="_blank">Github Link</a></p>
+                </div>
             </div>
         </section>
 <!-- Resume Section -->
@@ -83,9 +103,14 @@
     </main>
 <!-- Contact Section -->
         <section id="contact">
-            <h1>Contact Me</h1>
             <div class="contactInfo">
-                <p>Email: example@email.com</p>
+                <h1>Contact Me</h1>
+                <form action="https://formsubmit.co/3a326880ab4e1f6ae3d5d72e0f882faa" method="POST">
+                    <input type="text" name="name" required>
+                    <input type="email" name="email" required>
+                    <textarea type="text" name="message" required></textarea>
+                    <button type="submit">Send</button>
+                </form>
             </div>
         </section>
 <!-- Footer -->
