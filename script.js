@@ -7,8 +7,41 @@ document.getElementById('clockWorkLink').addEventListener('click', function() {
 document.getElementById('miniGameLink').addEventListener('click', function() {
     window.open('https://theonegingerguy.github.io/Mini-Game-Project/', '_blank');
 });
+
 const follower = document.getElementById('follower');
 document.addEventListener('mousemove', (e) => {
     follower.style.left = `${e.clientX}px`;
     follower.style.top = `${e.clientY}px`;
+});
+
+const hexConfig = {
+    '.htmlWrapper':   100,
+    '.cssWrapper':    100,
+    '.jsWrapper':     65,
+    '.pythonWrapper': 35,
+    '.reactWrapper':  1,
+};
+
+const HEX_SPEED = 0.08;
+
+Object.entries(hexConfig).forEach(([selector, fillPercent]) => {
+    const wrapper = document.querySelector(selector);
+    if (!wrapper) return;
+
+    let animFrame;
+    let current = 0;
+
+    function animateTo(target) {
+        cancelAnimationFrame(animFrame);
+        function step() {
+            current += (target - current) * HEX_SPEED;
+            if (Math.abs(target - current) < 0.5) current = target;
+            wrapper.style.setProperty('--hex-pct', current.toFixed(1) + '%');
+            if (current !== target) animFrame = requestAnimationFrame(step);
+        }
+        step();
+    }
+
+    wrapper.addEventListener('mouseenter', () => animateTo(fillPercent));
+    wrapper.addEventListener('mouseleave', () => animateTo(0));
 });
