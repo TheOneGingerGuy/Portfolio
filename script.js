@@ -45,3 +45,20 @@ Object.entries(hexConfig).forEach(([selector, fillPercent]) => {
     wrapper.addEventListener('mouseenter', () => animateTo(fillPercent));
     wrapper.addEventListener('mouseleave', () => animateTo(0));
 });
+
+const fadeSections = document.querySelectorAll('.section-fade');
+
+function handleScrollFade() {
+    fadeSections.forEach(section => {
+        const rect = section.getBoundingClientRect();
+        const windowHeight = window.innerHeight;
+        if (rect.bottom < windowHeight * 0.1) {
+            section.classList.add('faded');
+        } else {
+            section.classList.remove('faded');
+        }
+    });
+}
+
+window.addEventListener('scroll', handleScrollFade, { passive: true });
+handleScrollFade();

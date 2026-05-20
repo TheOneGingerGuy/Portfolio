@@ -30,6 +30,7 @@
 
 html {
   scroll-behavior: smooth;
+  font-size: 18px;
 }
 
 body {
@@ -44,7 +45,7 @@ header {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    padding: 12px 20px;
+    padding: 16px 28px;
 }
 
 .headerLeft {
@@ -54,8 +55,8 @@ header {
 }
 
 header img {
-    width: 60px;
-    height: 60px;
+    width: 72px;
+    height: 72px;
     border-radius: 50%;
 }
 
@@ -66,9 +67,9 @@ header h1 {
 nav {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 16px;
     background-color: var(--boxColor);
-    padding: 8px 16px;
+    padding: 10px 20px;
     border-radius: 6px;
 }
 
@@ -86,10 +87,13 @@ nav a:hover {
 #home {
     display: flex;
     flex-direction: row;
-    align-items: flex-start;
-    gap: 30px;
-    padding: 40px 20px;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+    padding: 80px 40px;
     min-height: 80vh;
+    max-width: 960px;
+    margin: 0 auto;
 }
 
 .infoSet {
@@ -102,8 +106,8 @@ nav a:hover {
 }
 
 .hexagonWrapper {
-    width: 160px;
-    height: 180px;
+    width: 196px;
+    height: 220px;
     position: relative;
     animation: hexPulse 2s ease-in-out infinite;
 }
@@ -114,8 +118,8 @@ nav a:hover {
 }
 
 .hexagon {
-    width: 160px;
-    height: 180px;
+    width: 196px;
+    height: 220px;
     clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
 }
 
@@ -138,15 +142,6 @@ nav a:hover {
     position: absolute;
     top: 0;
     left: 0;
-    opacity: 0.15;
-}
-
-.label {
-    color: #666;
-    font-size: 0.8rem;
-    text-align: center;
-    position: relative;
-    z-index: 1;
 }
 
 .buttonDiv {
@@ -179,27 +174,51 @@ nav a:hover {
     flex: 1;
     background-color: var(--boxColor);
     border-radius: 6px;
-    padding: 24px;
-    min-height: 220px;
+    padding: 32px 36px;
+    border-left: 3px solid var(--accent1);
+    width: 300px;
+    height: 300px;
+}
+
+.aboutMe h1 {
+    font-size: 1.4rem;
+    margin-bottom: 14px;
 }
 
 .aboutMe p {
-    line-height: 1.6;
+    line-height: 1.75;
     font-size: 0.95rem;
+    color: #ccc;
+}
+
+#projects {
+    background-color: transparent;
+    border-radius: 6px;
+    padding: 40px 20px 60px;
+    margin: 40px auto;
+    max-width: 1400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    position: relative;
+    z-index: 1;
+    transition: opacity 0.5s ease, transform 0.5s ease;
 }
 
 #skills {
-    background-color: var(--boxColor);
+    background-color: transparent;
     border-radius: 6px;
     padding: 30px 20px 40px;
-    margin: 20px;
+    margin: 40px auto;
+    max-width: 900px;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 30px;
     animation: myanim 1s ease;
+    transition: opacity 0.5s ease, transform 0.5s ease;
 }
-
 .skillsTitle {
     border: 2px solid #555;
     border-radius: 6px;
@@ -210,14 +229,14 @@ nav a:hover {
 
 .skillsList {
     position: relative;
-    width: 562px;
-    height: 340px;
+    width: 680px;
+    height: 410px;
 }
 
 .htmlWrapper, .cssWrapper, .jsWrapper, .pythonWrapper, .reactWrapper {
     position: absolute;
-    width: 170px;
-    height: 190px;
+    width: 206px;
+    height: 230px;
     z-index: 0;
 }
 
@@ -253,8 +272,8 @@ nav a:hover {
 }
 
 .skillLogo {
-    width: 48px;
-    height: 48px;
+    width: 58px;
+    height: 58px;
     object-fit: contain;
     display: block;
 }
@@ -265,44 +284,67 @@ nav a:hover {
     color: var(--textColor);
 }
 
-#projects {
-    padding: 40px 20px;
-}
-
 #projects h1 {
-    font-size: 1.5rem;
-    margin-bottom: 20px;
+    border: 2px solid #555;
+    border-radius: 6px;
+    padding: 10px 60px;
+    font-size: 1.1rem;
+    text-align: center;
+    font-weight: normal;
 }
 
 .projectList {
-    display: flex;
-    gap: 20px;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    width: 100%;
 }
 
 .projectItem {
-    background-color: var(--boxColor);
+    background-color: #1a1a1a;
     border-radius: 6px;
-    padding: 40px 30px;
-    flex: 1;
-    min-width: 180px;
+    border: 1px solid #333;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.3s ease;
+}
+
+.projectItem:hover {
+    border-color: var(--accent1);
+}
+
+.projectItem h1 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 12px 14px;
+    border-bottom: 1px solid #2a2a2a;
     text-align: center;
 }
 
 .projectItem img {
-    width: 100%;
-    height: auto;
-    border-radius: 6px;
+    width: 85%;
+    margin: 16px auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: center;
+    background-color: #111;
+    display: block;
+    border-radius: 4px;
     transition: transform 0.5s ease;
+    cursor: pointer;
 }
 
 .projectItem img:hover {
-    transform: scale(1.05);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transform: scale(1.03);
 }
 
 .projectItem p {
-    margin-top: 10px;
+    margin-top: 0;
+    padding: 10px 14px;
+    border-top: 1px solid #2a2a2a;
+    font-size: 0.85rem;
+    text-align: center;
 }
 
 .projectItem a {
@@ -314,8 +356,23 @@ nav a:hover {
     text-decoration: underline;
 }
 
+.section-fade {
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.section-fade.faded {
+    opacity: 0.1;
+    transform: translateY(-20px);
+}
+
 #resume {
     padding: 40px 20px;
+    margin: 40px auto;
+    max-width: 900px;
+    position: relative;
+    z-index: 1;
+    background-color: var(--boxColor);
+    border-radius: 6px;
 }
 
 #resume h1 {
@@ -330,7 +387,10 @@ nav a:hover {
 }
 
 #contact {
-    padding: 40px 20px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .contactWrap {
@@ -338,53 +398,46 @@ nav a:hover {
     border-radius: 6px;
     padding: 30px;
     width: 100%;
+    max-width: 900px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
 }
 
 .contactTopbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 20px;
-}
-
-.contactTopLabel {
-    font-size: 0.8rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: #aaa;
+    display: none;
 }
 
 .contactPhone {
-    font-size: 0.85rem;
-    color: var(--accent1);
-    display: flex;
-    align-items: center;
-    gap: 6px;
+    display: none;
 }
 
 .contactHeading {
-    font-size: 1.5rem;
-    font-weight: bold;
+    font-size: 1.1rem;
+    font-weight: normal;
     color: var(--textColor);
-    margin-bottom: 24px;
+    text-align: center;
+    border: 2px solid #555;
+    border-radius: 6px;
+    padding: 22px 10px;
 }
 
 .contactHeading span {
-    color: var(--accent1);
+    display: none;
 }
 
 .contactRow {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    margin-bottom: 16px;
+    gap: 12px;
+    margin-bottom: 0;
 }
 
 .contactField {
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    margin-bottom: 16px;
+    gap: 0;
+    margin-bottom: 0;
 }
 
 .contactRow .contactField {
@@ -392,25 +445,15 @@ nav a:hover {
 }
 
 .contactLabel {
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--textColor);
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.contactLabel svg {
-    stroke: var(--accent1);
-    flex-shrink: 0;
+    display: none;
 }
 
 .contactWrap input,
 .contactWrap textarea {
     background: #1e1e1e;
-    border: 1px solid #333;
+    border: 2px solid #555;
     border-radius: 6px;
-    padding: 10px 14px;
+    padding: 20px 14px;
     color: var(--textColor);
     font-size: 0.9rem;
     outline: none;
@@ -422,7 +465,7 @@ nav a:hover {
 
 .contactWrap input::placeholder,
 .contactWrap textarea::placeholder {
-    color: #555;
+    color: #777;
 }
 
 .contactWrap input:focus,
@@ -432,36 +475,36 @@ nav a:hover {
 
 .contactWrap textarea {
     resize: none;
-    height: 130px;
+    min-height: 260px;
     line-height: 1.6;
+    padding: 16px 14px;
 }
 
 .contactWrap button[type="submit"] {
-    margin-top: 4px;
-    width: fit-content;
-    padding: 8px 20px;
+    width: 100%;
+    padding: 20px;
     border: none;
-    border-radius: 5px;
+    border-radius: 6px;
     background: linear-gradient(to right, var(--accent1), cornflowerblue);
     color: var(--textColor);
     font-size: 0.9rem;
     font-weight: bold;
     cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 8px;
     transition: transform 0.5s ease;
 }
 
 .contactWrap button[type="submit"]:hover {
-    transform: scale(1.1);
+    transform: scale(1.02);
 }
 
+.content {
+    display: block;
+}
 footer {
     text-align: center;
     padding: 20px;
     background-color: var(--boxColor);
     font-size: 0.85rem;
     color: #aaa;
-    margin-top: 40px;
+    margin-top: 0;
 }
