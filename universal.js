@@ -3,15 +3,15 @@ class SiteHeader extends HTMLElement{
         this.innerHTML = `
         <header>
         <div class="headerLeft">
-            <img src="./images/asset.png" alt="Portfolio Logo" class="logo">
+            <img src="../public/images/asset.png" alt="Portfolio Logo" class="logo">
             <h1>Ben's Digital Portfolio</h1>
         </div>
         <nav>
-            <a href="#home">Home</a>
-            <a href="#skills">Skills</a>
-            <a href="#projects">My Projects</a>
-            <a href="#resume">Resume/Previous Work Experience</a>
-            <a href="#contact">Contact</a>
+            <a href="index.html">Home</a>
+            <a href="skills.html">Skills</a>
+            <a href="projects.html">My Projects</a>
+            <a href="resume.html">Resume/Previous Work Experience</a>
+            <a href="contact.html">Contact</a>
         </nav>
     </header>
     `;
