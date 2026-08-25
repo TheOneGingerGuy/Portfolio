@@ -1,0 +1,51 @@
+header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 28px;
+}
+
+.headerLeft {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+header img {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+}
+
+header h1 {
+    font-size: 1.2rem;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background-color: var(--boxColor);
+    padding: 10px 20px;
+    border-radius: 6px;
+}
+
+nav a {
+    color: var(--textColor);
+    text-decoration: none;
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: var(--boxColor);
+    font-size: 0.85rem;
+    color: #aaa;
+    margin-top: 0;
+}
