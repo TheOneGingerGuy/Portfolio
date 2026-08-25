@@ -8,10 +8,10 @@
 </head>
 <body>
     <div id="follower"></div>
-<!-- Header -->
+
     <header>
         <div class="headerLeft">
-            <img src="./images/Portrait_placeholder.png" alt="Portfolio Logo" class="logo">
+            <img src="./images/asset.png" alt="Portfolio Logo" class="logo">
             <h1>Ben's Digital Portfolio</h1>
         </div>
         <nav>
@@ -22,15 +22,15 @@
             <a href="#contact">Contact</a>
         </nav>
     </header>
-<!-- Home Section -->
+
     <main class="content">
+
         <section id="home">
             <div class="infoSet">
                 <div class="hexagonWrapper">
                     <div class="hexagon">
                         <div class="hexagonInner">
-                            <img src="./images/Portrait_placeholder.png" alt="Picture of me" class="selfPortrait">
-                            <span class="label">Picture of myself</span>
+                            <img src="./images/asset.png" alt="Picture of me" class="selfPortrait">
                         </div>
                     </div>
                 </div>
@@ -40,41 +40,43 @@
                 </div>
             </div>
             <div class="aboutMe">
-                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quis, nesciunt facere! Ea, perspiciatis eveniet. Consequuntur voluptas reiciendis dolores! Quidem delectus magnam, eligendi accusamus nemo laboriosam ut sed? Pariatur, consectetur repellat. Lorem ipsum dolor sit amet consectetur, adipisicing elit. Excepturi, at placeat nulla nemo optio ipsum eveniet voluptatibus expedita? Culpa facere dolor eligendi ducimus dolorum veniam adipisci, nam laborum! Nihil, enim?</p>
+                <h1>Introduction</h1>
+                <p>Hello! I'm Ben Andrade, a passionate web developer with experience in creating dynamic and responsive websites. Including frontend development with HTML, CSS, and JavaScript. And a little bit of python. Im currently attending west-mec technical program for IT. With a dream career in Full-Stack Development. </p>
             </div>
         </section>
-<!-- Skills Section -->
+
         <section id="skills">
             <div class="skillsTitle">My Skills</div>
             <div class="skillsList">
-                <div id="htmlWrapper">
+                <div class="htmlWrapper">
                     <div class="Hex" style="top: 0; left: 21px;" id="htmlHex">
-                        <span id="htmlMastery">HTML</span>
+                        <span>HTML</span>
                     </div>
                 </div>    
-                <div id="cssWrapper">
+                <div class="cssWrapper">
                     <div class="Hex" style="top: 0; left: 198px;" id="cssHex">
-                        <span id="cssMastery">CSS</span>
+                        <span>CSS</span>
                     </div>
                 </div>
-                <div id="jsWrapper">
+                <div class="jsWrapper">
                     <div class="Hex" style="top: 0; left: 375px;" id="jsHex">
-                        <span id="jsMastery">JavaScript</span>
+                        <span>JavaScript</span>
                     </div>
                 </div>
-                <div id="pythonWrapper">
+                <div class="pythonWrapper">
                     <div class="Hex" style="top: 140px; left: 110px; margin-top: 10px;" id="pythonHex">
-                        <span id="pythonMastery">Python</span>
+                        <span>Python</span>
                     </div>
                 </div>
-                <div id="reactWrapper">
+                <div class="reactWrapper">
                     <div class="Hex" style="top: 140px; left: 287px; margin-top: 10px;" id="reactHex">
                         <span>React</span>
                     </div>
                 </div>
+
             </div>
         </section>
-<!-- Projects Section -->
+
         <section id="projects">
             <h1>My Projects</h1>
             <div class="projectList">
@@ -85,7 +87,7 @@
                 </div>
                 <div class="projectItem">
                     <h1>Clockwork</h1>
-                    <img src="./images/Screenshot 2026-04-13 170759.png" alt="ClockWork - Time Management for Students" id ="clockWorkLink">
+                    <img src="./images/Screenshot 2026-04-13 170759.png" alt="ClockWork - Time Management for Students" id="clockWorkLink">
                     <p><a href="https://github.com/TheOneGingerGuy/web-design" target="_blank">Github Link</a></p>
                 </div>
                 <div class="projectItem">
@@ -95,28 +97,45 @@
                 </div>
             </div>
         </section>
-<!-- Resume Section -->
+
         <section id="resume">
             <h1>Resume/Previous Work Experience</h1>
-            <div class="resumeContent">Placeholder for resume and work experience details.</div>
+            <div class="resumeContent">I have no important work experience to display at this time.</div>
         </section>
+
     </main>
-<!-- Contact Section -->
-        <section id="contact">
-            <div class="contactInfo">
-                <h1>Contact Me</h1>
-                <form action="https://formsubmit.co/3a326880ab4e1f6ae3d5d72e0f882faa" method="POST">
-                    <input type="text" name="name" required>
-                    <input type="email" name="email" required>
-                    <textarea type="text" name="message" required></textarea>
-                    <button type="submit">Send</button>
-                </form>
+
+    <section id="contact">
+        <div class="contactWrap">
+            <div class="contactTopbar">
+                <span class="contactTopLabel">Get in touch</span>
+                <span class="contactPhone">&#128222; (437) 216-1611</span>
             </div>
-        </section>
-<!-- Footer -->
+            <h1 class="contactHeading">Contact me</h1>
+           <form action="https://formsubmit.co/3a326880ab4e1f6ae3d5d72e0f882faa" method="POST" style="display:flex; flex-direction:column; flex:1; gap:16px;">
+                <div class="contactRow">
+                    <div class="contactField">
+                        <label class="contactLabel">&#128100; Name</label>
+                        <input type="text" name="name" placeholder="Your name / Company" required>
+                    </div>
+                    <div class="contactField">
+                        <label class="contactLabel">&#9993; Email</label>
+                        <input type="email" name="email" placeholder="Your email" required>
+                    </div>
+                </div>
+                <div class="contactField">
+                    <label class="contactLabel">&#128172; Message</label>
+                    <textarea name="message" placeholder="Email Content" required></textarea>
+                </div>
+                <button type="submit">Send Message &#10148;</button>
+            </form>
+        </div>
+    </section>
+
     <footer>
         <p>&copy; 2024 Ben's Digital Portfolio. All rights reserved.</p>
     </footer>
+
     <script src="./script.js"></script>
 </body>
 </html>
