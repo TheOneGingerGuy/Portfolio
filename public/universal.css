@@ -1,3 +1,43 @@
+@keyframes myanim {
+  from {
+    opacity: 0;
+    transform: scale(.7, .7)
+  }
+  to {
+    opacity: 1;
+  }
+}
+:root {
+    --background: #706f6f;
+    --boxColor: #141414;
+    --accent1: #ef27a6;
+    --textColor: white;
+}
+.animateme {
+  animation: myanim 5s;
+}
+.noanimfornow {
+  opacity: 0;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 18px;
+}
+
+body {
+    color: var(--textColor);
+    font-family: Arial, sans-serif;
+    background-image: url(./images/images\ \(6\).jpg);
+    background-color: var(--accent1);
+}
+
 header {
     display: flex;
     flex-direction: row;
@@ -41,11 +81,4 @@ nav a {
 nav a:hover {
     text-decoration: underline;
 }
-footer {
-    text-align: center;
-    padding: 20px;
-    background-color: var(--boxColor);
-    font-size: 0.85rem;
-    color: #aaa;
-    margin-top: 0;
-}
+footer { text-align: center; padding: 20px; background-color: var(--boxColor); font-size: 0.85rem; color: #aaa; margin-top: 0; }

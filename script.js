@@ -13,13 +13,52 @@ document.addEventListener('mousemove', (e) => {
     follower.style.left = `${e.clientX}px`;
     follower.style.top = `${e.clientY}px`;
 });
-const htmlBorder = document.getElementById('htmlWrapper');
-const cssBorder = document.getElementById('cssWrapper');
-const reactBorder = document.getElementById('reactWrapper');
-const jsBorder = document.getElementById('jsWrapper');
-const pythonBorder = document.getElementById('pythonWrapper');
-const htmlMastery = document.getElementById('htmlMastery');
-const cssMastery = document.getElementById('cssMastery');
-const reactMastery = document.getElementById('reactMastery');
-const jsMastery = document.getElementById('jsMastery');
-const pythonMastery = document.getElementById('pythonMastery');
+
+const hexConfig = {
+    '.htmlWrapper':   100,
+    '.cssWrapper':    100,
+    '.jsWrapper':     65,
+    '.pythonWrapper': 35,
+    '.reactWrapper':  1,
+};
+
+const HEX_SPEED = 0.08;
+
+Object.entries(hexConfig).forEach(([selector, fillPercent]) => {
+    const wrapper = document.querySelector(selector);
+    if (!wrapper) return;
+
+    let animFrame;
+    let current = 0;
+
+    function animateTo(target) {
+        cancelAnimationFrame(animFrame);
+        function step() {
+            current += (target - current) * HEX_SPEED;
+            if (Math.abs(target - current) < 0.5) current = target;
+            wrapper.style.setProperty('--hex-pct', current.toFixed(1) + '%');
+            if (current !== target) animFrame = requestAnimationFrame(step);
+        }
+        step();
+    }
+
+    wrapper.addEventListener('mouseenter', () => animateTo(fillPercent));
+    wrapper.addEventListener('mouseleave', () => animateTo(0));
+});
+
+const fadeSections = document.querySelectorAll('.section-fade');
+
+function handleScrollFade() {
+    fadeSections.forEach(section => {
+        const rect = section.getBoundingClientRect();
+        const windowHeight = window.innerHeight;
+        if (rect.bottom < windowHeight * 0.1) {
+            section.classList.add('faded');
+        } else {
+            section.classList.remove('faded');
+        }
+    });
+}
+
+window.addEventListener('scroll', handleScrollFade, { passive: true });
+handleScrollFade();
